@@ -11,25 +11,25 @@ Each episode (`ep-01/`, `ep-02/`, …) contains:
 - **`CHEATSHEET.md`** — 1-page architecture, trade-offs & prompting cheat sheet
 - **`load_test.py`** — runnable $0 local simulation/benchmark proving real latency, throughput & failover numbers
 - **`pr-audit-1.md` & `pr-audit-2.md`** — 2 realistic "Audit this buggy AI architecture PR" exercises
-- **`quiz.py`** — interactive terminal quiz with explanations (`python3 ep-01/quiz.py`)
-- **`PRACTICE.md`** — curated LeetCode Design & System Design practice prompts
+- **`quiz.py`** — interactive terminal quiz with explanations (`python3 ep-02/quiz.py`)
+- **`PRACTICE.md` / `LEETCODE.md`** — curated LeetCode Design & System Design practice prompts
 
 > **How to use the practice problems:** Getting a textbook diagram or passing snippet is the easy part — any AI agent can draw boxes and arrows in 5 seconds. Use these prompts to test whether **you** can spot the real bottleneck, size servers + connection pools, and audit the trade-offs an agent misses.
 
-## Quickstart (Episode 1 — From 1 Server to 100k RPS)
+## Quickstart
 
 ```bash
 git clone https://github.com/uditaswal/pulsepay-sysdesign.git
 cd pulsepay-sysdesign
 
-# Run the Ep 01 single-server vs stateless load-balanced cluster benchmark
+# Episode 1 — Scaling Roadmap & Stateless Load Balancing
 python3 ep-01/load_test.py
-
-# Run the interactive 5-question Ep 01 quiz
-python3 ep-01/quiz.py
-
-# Run unit tests
 python3 -m unittest discover -s ep-01 -v
+
+# Episode 2 — Networking (TCP/TLS vs Keep-Alive, HTTP/2 vs HTTP/3, JSON vs Binary gRPC)
+python3 ep-02/load_test.py
+python3 ep-02/quiz.py
+python3 -m unittest discover -s ep-02 -v
 ```
 
 ## Course Progress
@@ -37,4 +37,5 @@ python3 -m unittest discover -s ep-01 -v
 | Episode | Topic | Folder |
 | --- | --- | --- |
 | **Ep 01** | From 1 Server to 100k RPS: The Real Scaling Roadmap | [`ep-01/`](ep-01/) |
-| **Ep 02** | Networking for System Designers: DNS, TCP/TLS, HTTP/2, HTTP/3 & gRPC *(coming next)* | — |
+| **Ep 02** | Networking for System Designers: DNS, TCP/TLS, HTTP/2, HTTP/3 & gRPC | [`ep-02/`](ep-02/) |
+| **Ep 03** | Latency Numbers, Tail Latency (P99) & Capacity/Cost Estimation *(coming next)* | — |
